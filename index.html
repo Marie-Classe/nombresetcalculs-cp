@@ -122,7 +122,21 @@ body.focus.menu .chs{display:flex!important;flex-direction:column;position:fixed
 .fcbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 @media (max-width:860px){.chs{flex-wrap:wrap;overflow:visible;gap:6px}.chs .grp{display:none}.chs button{padding:4px 6px;gap:0}.chs button .cd{font-size:20px;padding:2px 12px}.fcard{font-size:24px;min-height:260px}}
 .rgb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin:6px 0}.rgb span{color:var(--muted,var(--mut,#666));font-size:16px}.rgb button{border:2px solid var(--pr,var(--blue,var(--c,#555)));background:var(--panel,var(--card,#fff));color:var(--pr,var(--blue,var(--c,#222)));border-radius:20px;padding:2px 12px;font:inherit;font-weight:700;cursor:pointer}.rgb button[aria-pressed=true]{background:var(--pr,var(--blue,var(--c,#555)));color:#fff}
-</style><style id="uni">.sub{font-size:15px!important}header h1,.top h1{font-size:24px}</style></head>
+</style><style id="uni">.sub{font-size:15px!important}header h1,.top h1{font-size:24px}</style><style id="seyuni">
+body .sey{position:relative;font-family:'Dumont','Brush Script MT',cursive;color:#111;background-color:#fff!important;--F:26px;--h:#9f4fe0;--f:#8aaeea;--s:calc(var(--F)*3.26);--mg:calc(var(--F)*1.1);
+ min-height:0!important;padding:calc(var(--F)*4) 0 calc(var(--F)*2) 0!important;border:0!important;border-radius:8px;overflow:hidden;min-width:0!important;
+ background-image:linear-gradient(to bottom,var(--h) 0,var(--h) 2px,transparent 2px),linear-gradient(to right,var(--h) 0,var(--h) 2px,transparent 2px),repeating-linear-gradient(to bottom,var(--f) 0,var(--f) 1.5px,transparent 1.5px,transparent var(--F))!important;
+ background-size:100% calc(var(--F)*4),calc(var(--F)*4) 100%,100% var(--F)!important;background-position:0 calc(var(--F)*4 - 1px),0 0,0 calc(var(--F) - 1px)!important;box-shadow:0 0 0 1.5px var(--h) inset}
+body .sey::before{content:'';position:absolute;left:var(--mg);top:0;bottom:0;width:3px;background:#e53935;z-index:2;pointer-events:none}
+body .sey .ln{--L:calc(var(--F)*4);height:var(--L);line-height:var(--L);font-size:var(--s);padding:0 calc(var(--F)*.5) 0 calc(var(--mg) + var(--F)*1.25);position:relative;top:calc(var(--L)/2 - var(--s)*.2705);white-space:nowrap;overflow:visible;font-weight:400;color:#111;font-family:inherit;word-spacing:0;text-align:left}
+body .sey .ln .edl{font-family:inherit;font-size:1em;line-height:inherit}
+body .sey .ln b{font-weight:400;color:#111}
+body .sey .ln .pp{font-size:.8em;position:relative;top:-.3em}
+body .sey .ln .eur{font-family:'AccesScript',sans-serif;font-size:.8em}
+.m0w{grid-template-columns:minmax(0,1fr) clamp(360px,44%,720px)!important}
+.m0w>.sey,.m0>.sey{align-self:start}
+.sec0{max-width:min(100%,820px)}
+</style></head>
 <body>
 <header><div><h1>Dans mon cahier ! CP – Nombres et calculs</h1><div class="sub">Atelier de manipulation et exercices corrigés par l’application</div></div>
 <div class="seg"><button id="vCa" aria-pressed="false">🃏 Cartes</button><button id="vEx" aria-pressed="true">✏️ Exercices</button><button id="vAt" aria-pressed="false">🧮 Atelier</button><button id="vFl" aria-pressed="false">✿ Fleur des nombres</button></div></header>
@@ -348,7 +362,7 @@ function colDU(p){return p.replace(/(^|[\s(])d(?=[\s).,]|$)/g,'$1<span class="dz
 function plain(h){return h.replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()}
 function cahierLine(it){const A=[].concat(it.ans);if(it.eq)return '= '+A.join(' ');if(/^Le nombre qui/.test(plain(it.tpl||'')))return A.join(' ');if(it.kind=='cmp')return plain(it.pre)+' '+it.ans+' '+plain(it.post||'');if(it.kind=='seq')return it.ans.map?it.ans.map(k=>it.tags[k]).join(' '):'';
   const p=it.tpl.split('___');let o='';p.forEach((x,j)=>{o+=x;if(j<p.length-1)o+=A[j]+(it.unit&&j==p.length-2?' '+it.unit:'')});return plain(o.replace(/<span class="dd">.*?<\/span>/,'='))}
-function m0html(c,its,rows){const sey=`<div class="sey"><div class="ln"><span class="edl">${cur}</span> n° 0</div>`+its.map((it,i)=>`<div class="ln">${'abc'[i]}) ${cahierLine(it)}</div>`).join('')+'</div>';
+function m0html(c,its,rows){const sey=`<div class="sey"><div class="ln">${cur} n° 0</div>`+its.map((it,i)=>`<div class="ln">${'abc'[i]}) ${cahierLine(it)}</div>`).join('')+'</div>';
   return`<div class="m0w"><div class="hd">Modèle n° 0 : on écrit ensemble, comme dans le cahier</div><div class="left x3">${rows}</div>${sey}<div class="mnote">Le numéro et les lettres a), b), c) se placent comme dans le cahier : ici, sur le lignage Seyès, en écriture cursive.</div></div>`}
 function lessonHTML(c){const z=LES[c]();return`<div class="lesson"><div class="lt"><span class="code">${c}</span> Leçon</div><div class="lrow"><div class="lcol"><div class="lq"><span class="lk">Je retiens</span>${z.r}</div><div class="lxs"><span class="lk">Exemples</span>${z.ex.map(x=>`<div class="lxi">${x}</div>`).join('')}</div></div>${z.v?`<div class="lv">${z.v()}</div>`:''}</div><div class="ltip">💡 ${z.tip}</div></div>`}
 
@@ -953,4 +967,7 @@ b.onclick=function(){var u=link();function ok(){b.innerHTML=IK;b.style.opacity=1
 document.body.appendChild(b);
 window.__DL={apply:apply,link:link,build:build};
 setTimeout(function(){if(location.hash.length>1)apply();else sync()},50)})();
-</script></body></html>
+</script><script>(function(){function fix(l){if(l.__sy)return;l.__sy=1;var h=l.innerHTML;h=h.replace(/×/g,'x').replace(/[−–]/g,'-').replace(/€/g,'<span class="eur">€</span>').replace(/(^|>)([a-h])\)/,'$1$2<span class="pp">)</span>');l.innerHTML=h}
+function fit(e){e.querySelectorAll('.ln').forEach(fix);var W=e.clientWidth;if(!W)return;e.style.setProperty('--F','26px');var m=0;e.querySelectorAll('.ln').forEach(function(l){m=Math.max(m,l.scrollWidth)});if(m>W){var F=Math.max(11,Math.floor(26*W/m*0.98));e.style.setProperty('--F',F+'px')}}
+var t=0;function run(){clearTimeout(t);t=setTimeout(function(){document.querySelectorAll('.sey').forEach(fit)},30)}
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('resize',run);run()})();</script></body></html>
